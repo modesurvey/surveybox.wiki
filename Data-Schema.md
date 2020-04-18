@@ -30,6 +30,6 @@ Stream
 Each location may have more than one stream for example if there is more than one register or they are using more than one box for different surveys. The location is a reference to a specific location document via its id. This means that a location can have more than one stream, but a stream cannot apply to more than one location (or account).
 
 Event
- - timestamp: str
+ - timestamp: timestamp
  - type: str
-The timestamp is the number of seconds after the epoch, i.e. Jan 1, 1970. Currently the datatype is string, but there is a timestamp field which it will be changed to in the near future. The type marks the event with the appropriate trigger tag, i.e. a certain response of "walk", "bike", etc.
+The timestamp type is essentially a wrapper around an epoch timestamp. On the web portal, the time will appear as human readable and will be shifted to the timezone the browser is in. Using a client library the information will be pulled down in an appropriate type. In python this type is, DatetimeWithNanoseconds, which is a custom subclass of the standard datetime class. Note that when updating the data, if the datetime object is naive, the time should be relative to UTC. Otherwise the local time and timezone can be used and it will be converted to the appropriate UNIX style timestamp. The type marks the event with the appropriate trigger tag, i.e. a certain response of "walk", "bike", etc.
