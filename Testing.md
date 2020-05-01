@@ -12,6 +12,6 @@ The result of `generate_fs_token.py` will have to inserted into the Postman envi
 
 Any validation will have to do the following:
 
-1). Plug in the device.
-2). Connect to the local network and deploy device to test data stream.
-3). Go to firestore console and sort events on this stream in ascending order and validate that all buttons are able to be pressed and sent.
+1) Plug in the device.
+2) Connect to the local network and deploy device to test data stream.
+3) Go to firestore console and sort events on this stream in ascending order and validate that all buttons are able to be pressed and sent.
